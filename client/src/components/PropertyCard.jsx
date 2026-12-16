@@ -2,9 +2,16 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
+const USD_RATE = 155; // 1 USD = 155 ETB (gatii ammaa irratti jijjiiri)
+
+const formatPrice = (price, currency) =>
+  currency === "USD"
+    ? `$${Math.round(Number(price) / USD_RATE).toLocaleString("en-US")}`
+    : `${Number(price).toLocaleString("en-US")} ETB`;
+
 const FALLBACK = "https://placehold.co/800x500?text=No+Image";
 
-export default function PropertyCard({ property }) {
+export default function PropertyCard({ property, currency = "ETB" }) {
   const { _id, title, price, priceUnit, listingType, bedrooms, bathrooms, area, address, images } = property;
   const [liked, setLiked] = useState(false);
 
@@ -52,7 +59,7 @@ export default function PropertyCard({ property }) {
             📍 {address.subCity}, {address.city}
           </p>
           <p className="text-navy font-bold text-lg mt-2">
-            {price.toLocaleString()} ETB
+            {formatPrice(price, currency)}
             <span className="text-gray-400 text-sm font-normal"> / {priceUnit}</span>
           </p>
           <div className="flex gap-4 text-sm text-gray-600 mt-3 pt-3 border-t">

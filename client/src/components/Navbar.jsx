@@ -70,6 +70,9 @@ export default function Navbar() {
             <div className="px-6 py-5 flex flex-col gap-5">
               <NavLink to="/" end className={linkClass} onClick={() => setOpen(false)}>Home</NavLink>
               <NavLink to="/listings" className={linkClass} onClick={() => setOpen(false)}>Properties</NavLink>
+              <button onClick={() => setCurrency(currency === "ETB" ? "USD" : "ETB")}>
+  {currency === "ETB" ? "Show in USD" : "Show in ETB"}
+</button>
               <NavLink to="/login" className={linkClass} onClick={() => setOpen(false)}>Login</NavLink>
               <NavLink to="/register" className={linkClass} onClick={() => setOpen(false)}>Sign Up</NavLink>
             </div>

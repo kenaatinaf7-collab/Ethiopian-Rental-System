@@ -13,6 +13,7 @@ export default function Listings() {
   const [maxPrice, setMaxPrice] = useState("");
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
+  const [currency, setCurrency] = useState("ETB");
 
   const [data, setData] = useState({ properties: [], total: 0, pages: 1 });
   const [loading, setLoading] = useState(true);
@@ -37,7 +38,15 @@ export default function Listings() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <h1 className="font-serif text-4xl mb-6">Properties</h1>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="font-serif text-4xl">Properties</h1>
+        <button
+          onClick={() => setCurrency(currency === "ETB" ? "USD" : "ETB")}
+          className="px-4 py-2 rounded-lg border border-gold text-sm font-semibold hover:bg-gold hover:text-black transition-colors"
+        >
+          {currency === "ETB" ? "Show in USD" : "Show in ETB"}
+        </button>
+      </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
         <input className={inputCls} placeholder="City (Addis Ababa, Adama...)"
@@ -72,7 +81,7 @@ export default function Listings() {
           <p className="text-sm text-gray-500 mb-4">{data.total} properties</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {data.properties.map((p) => (
-              <PropertyCard key={p._id} property={p} />
+              <PropertyCard key={p._id} property={p} currency={currency} />
             ))}
           </div>
 
