@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import api from "../api/axios";
 import PropertyCard from "../components/PropertyCard";
-
+import { useLang } from "../i18n/LanguageContext";
 const inputCls =
   "border border-gray-300 rounded-lg p-2.5 bg-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold";
 
@@ -18,6 +18,7 @@ export default function Listings() {
   const [data, setData] = useState({ properties: [], total: 0, pages: 1 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const { t } = useLang();
 
   // Back to page 1 whenever a filter changes
   useEffect(() => setPage(1), [city, type, maxPrice, sort]);

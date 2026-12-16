@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 
 const Listings = lazy(() => import("./pages/Listings"));
@@ -10,6 +11,8 @@ const PropertyDetails = lazy(() => import("./pages/PropertyDetails"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const LandlordDashboard = lazy(() => import("./pages/LandlordDashboard"));
+const AddProperty = lazy(() => import("./pages/AddProperty"));
 
 function PageLoader() {
   return (
@@ -42,6 +45,14 @@ function AnimatedRoutes() {
             <Route path="/properties/:id" element={<PropertyDetails />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route
+              path="/dashboard"
+              element={<ProtectedRoute roles={["landlord", "admin"]}><LandlordDashboard /></ProtectedRoute>}
+            />
+            <Route
+              path="/add-property"
+              element={<ProtectedRoute roles={["landlord", "admin"]}><AddProperty /></ProtectedRoute>}
+            />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
@@ -50,16 +61,25 @@ function AnimatedRoutes() {
   );
 }
 
+function Layout() {
+  const { pathname } = useLocation();
+  const isDashboard = pathname.startsWith("/dashboard");
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      {!isDashboard && <Navbar />}
+      <main className="flex-1">
+        <AnimatedRoutes />
+      </main>
+      {!isDashboard && <Footer />}
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col bg-gray-50">
-        <Navbar />
-        <main className="flex-1">
-          <AnimatedRoutes />
-        </main>
-        <Footer />
-      </div>
+      <Layout />
     </BrowserRouter>
   );
 }
